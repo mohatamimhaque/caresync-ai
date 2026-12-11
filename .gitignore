@@ -23,6 +23,5 @@ temp/
 node_modules/
 vendor/
 
-# Local Presentation / Pitch Deck & Upload Archives
-*.pptx
+# Local Upload Archives
 *.zip
