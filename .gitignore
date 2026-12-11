@@ -1,0 +1,28 @@
+# Environment & Secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Uploaded Patient PHI / Prescriptions (keep folder structure & .htaccess only)
+uploads/prescriptions/*
+!uploads/prescriptions/.gitkeep
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & Temporary Files
+*.log
+tmp/
+temp/
+node_modules/
+vendor/
+
+# Local Presentation / Pitch Deck & Upload Archives
+*.pptx
+*.zip

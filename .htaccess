@@ -1,0 +1,34 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to sensitive files and private directories (ProFreeHost/Apache 2.2+ & 2.4 safe)
+    RewriteRule ^\.env - [F,L]
+    RewriteRule ^uploads/ - [F,L]
+    RewriteRule ^database/ - [F,L]
+    RewriteRule ^views/ - [F,L]
+    RewriteRule ^backend/config/ - [F,L]
+    RewriteRule ^backend/services/ - [F,L]
+
+    # Clean REST API routes (dynamic domain & path — no hardcoded RewriteBase)
+    RewriteRule ^api/health/?$ backend/api/health.php [QSA,L]
+    RewriteRule ^api/auth/?$ backend/api/auth.php [QSA,L]
+    RewriteRule ^api/state/?$ backend/api/state.php [QSA,L]
+    RewriteRule ^api/medications/?$ backend/api/medications.php [QSA,L]
+    RewriteRule ^api/records/?$ backend/api/records.php [QSA,L]
+    RewriteRule ^api/vitals/?$ backend/api/vitals.php [QSA,L]
+    RewriteRule ^api/chat/?$ backend/api/chat.php [QSA,L]
+    RewriteRule ^api/med-check/?$ backend/api/med-check.php [QSA,L]
+    RewriteRule ^api/scan/?$ backend/api/scan.php [QSA,L]
+    RewriteRule ^api/scanner/?$ backend/api/scanner.php [QSA,L]
+    RewriteRule ^api/export/?$ backend/api/export.php [QSA,L]
+
+    # Serve existing static files and directories directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Clean frontend routes -> index.php
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
